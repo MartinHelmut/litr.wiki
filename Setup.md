@@ -1,5 +1,3 @@
-# Setup
-
 This section is a hypothetical description of setting up commands and parameters for litr. For now the example configuration format is [TOML](https://github.com/toml-lang/toml), this may change in the future.
 
 ## Commands
