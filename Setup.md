@@ -76,6 +76,17 @@ shortcut = "t"
 type = "string"
 ```
 
+### Parameter functions
+
+**Note:** Not sure yet if this is a good idea.
+
+There are a couple of functions that can be used to edit parameter values before executing a command. The following functions are defined:
+
+* `pascal_case` - Transform the value to _PascalCase_
+* `camel_case` - Transform the value to _camelCase_
+* `snake_case` - Transform the value to _snake_case_
+* `kebab_case` - Transform the value to _kebab-case_
+
 ## Example
 
 To drive this by example, this repository itself is taken as one to show how litr can be utilised.
