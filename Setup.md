@@ -2,25 +2,69 @@ This section is a hypothetical description of setting up commands and parameters
 
 ## Commands
 
+### Short form
+
 ```toml
-# Short form
 [commands]
 install = "some install script"
+```
 
-# Long form
+### Long form
+
+A description is used on calling `litr --help`.
+
+```toml
 [commands.install]
 script = "some install script"
 description = "A nice description here"
 ```
 
-## Parameters
+### Sub-commands
+
+Sub commands are executed in **order of definition**. The first command to execute is the root command. To narrow down execution a `dir` property can be specific (string or array of strings) to run commands only on certain directories. Commands are executed for every folder.
 
 ```toml
-# Short form
+[commands.install]
+script = "jest"
+
+[commands.install.cpp]
+script = "some install script"
+dir = [ "src/cpp1", "src/cpp2" ]
+
+[commands.install.java]
+script = "some install script"
+dir = "src/java"
+```
+
+Example execution:
+
+```shell script
+# To run all 3 commands in order:
+litr install
+
+# Only run 1 sub-command:
+litr install cpp
+
+# Run 2 sub-commands:
+litr install cpp,java
+```
+
+## Parameters
+
+Parameters are for passing values to a command. A defined parameter can be used in any command, there is no restriction (therefore avoiding overloading parameters). If a parameter is used inside a command it will appear inside the help description for that command.
+
+### Short form
+
+The short form defines a name and a description for the help text.
+
+```toml
 [param]
 target = "Define a build target, nice description"
+```
 
-# Long form
+### Long form
+
+```toml
 [param.target]
 shortcut = "t"
 description = "Define a build target, nice description"
@@ -29,7 +73,7 @@ type = "string"
 
 ## Example
 
-To drive this by example, this repository itself is taken as one to show how litr can be utilized.
+To drive this by example, this repository itself is taken as one to show how litr can be utilised.
 
 ```toml
 # litr.toml
@@ -37,6 +81,7 @@ To drive this by example, this repository itself is taken as one to show how lit
 install = "git clone --recurse-submodules -j8 git@github.com:krieselreihe/litr.git"
 update = "git pull && git submodule update --init"
 build = [
+  # Not sure about this `pascal_case` function here, yet.
   "cmake -GNinja -DDEBUG=1 -DCMAKE_BUILD_TYPE=${pascal_case(target)} --build build/${target}",
   "ninja -C build/${target}"
 ]
