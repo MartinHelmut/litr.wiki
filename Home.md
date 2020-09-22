@@ -33,3 +33,5 @@ Or a short form:
 cd Projects/example
 litr install, build --target Release, run
 ```
+
+See the [setup section](https://github.com/krieselreihe/litr/wiki/Setup) on details how to define commands.
