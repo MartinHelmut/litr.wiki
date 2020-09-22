@@ -8,7 +8,7 @@ Litr (_Language independent task runner_) lets you configure and then run any ta
 * Easy to use
 * Fast
 
-In general the tool needs to be _"as user friendly as possible"_, with pretty error reporting, helpful messages, uncomplicated setup.
+In general the tool needs to be _"as user friendly as possible"_, with pretty error reporting, helpful messages and uncomplicated setup.
 
 ## Vision
 
@@ -23,7 +23,7 @@ Here is a small "vision" of the tool showing the usage. Context is on a Mac, wor
 ```shell script
 cd Projects/example
 litr install
-litr build --target Release
+litr build --target release
 litr run
 ```
 
