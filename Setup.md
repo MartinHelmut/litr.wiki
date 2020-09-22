@@ -51,7 +51,11 @@ litr install cpp,java
 
 ## Parameters
 
-Parameters are for passing values to a command. A defined parameter can be used in any command, there is no restriction (therefore avoiding overloading parameters). If a parameter is used inside a command it will appear inside the help description for that command.
+Parameters are for passing values to a command. Here are some rules for parameters:
+
+* A defined parameter can be used in any command, there is no restriction (therefore avoiding overloading parameters).
+* If a parameter is used inside a command it will appear inside the help description for that command.
+* A parameter without a default will always be required for commands where its is used.
 
 ### Short form
 
@@ -66,8 +70,9 @@ target = "Define a build target, nice description"
 
 ```toml
 [param.target]
-shortcut = "t"
+default = "debug"
 description = "Define a build target, nice description"
+shortcut = "t"
 type = "string"
 ```
 
@@ -91,11 +96,12 @@ run = "./build/${target}/litr/client/Client"
 shortcut = "t"
 description = "Define the build target"
 type = ["debug", "release"]
+default = "debug"
 ```
 
 Usage:
 
 ```shell script
 # Set the target, build and then run the application
-litr --target=debug build, run
+litr --target=release build, run
 ```
