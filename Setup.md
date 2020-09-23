@@ -34,6 +34,7 @@ dir = [ "src/cpp1", "src/cpp2" ]
 [commands.install.java]
 script = "some install script"
 dir = "src/java"
+silent = true
 ```
 
 Example execution:
@@ -74,7 +75,6 @@ default = "debug"
 description = "Define a build target, nice description"
 shortcut = "t"
 type = "string"
-silent = true
 ```
 
 ### Parameter functions
