@@ -74,6 +74,7 @@ default = "debug"
 description = "Define a build target, nice description"
 shortcut = "t"
 type = "string"
+silent = true
 ```
 
 ### Parameter functions
