@@ -37,17 +37,22 @@ dir = "src/java"
 silent = true
 ```
 
-Example execution:
+Given some example execution, the first will run all three commands in order, meaning `install > cpp > java`, as defined in the configuration file:
 
 ```shell script
-# To run all 3 commands in order:
 litr install
+```
 
-# Only run 1 sub-command:
+The command will **only** execute the one sub-command:
+
+```shell script
 litr install cpp
+```
 
-# Run 2 sub-commands:
-litr install cpp,java
+And this will execute two sub-commands, order as defined in the command (`java > cpp`), without executing the parent command:
+
+```shell script
+litr install java,cpp
 ```
 
 ## Parameters
