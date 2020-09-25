@@ -1,4 +1,4 @@
-This section is a hypothetical description of setting up commands and parameters for litr. For now the example configuration format is [TOML](https://github.com/toml-lang/toml), this may change in the future. The file name is either `litr.toml` or `.litr.toml`.
+This section is a hypothetical description of setting up commands and parameters for Litr. For now the example configuration format is [TOML](https://github.com/toml-lang/toml), this may change in the future. The file name is either `litr.toml` or `.litr.toml`.
 
 ## Commands
 
@@ -99,7 +99,7 @@ There are a couple of functions that can be used to edit parameter values before
 
 ## Example
 
-To drive this by example, this repository itself is taken as one to show how litr can be utilised.
+To drive this by example, this repository itself is taken as one to show how Litr can be utilised.
 
 ```toml
 # litr.toml
