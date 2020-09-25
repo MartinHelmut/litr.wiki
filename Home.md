@@ -41,3 +41,17 @@ The command does not need to be executed in the same folder as the `litr.toml`. 
 * User folder `~`
 
 See the [setup section](https://github.com/krieselreihe/litr/wiki/Setup) on details how to define commands.
+
+## The name
+
+**Why Litr?** The phrase _"language independent task runner"_ was first, as this is the goal. Seeing this being "Litr" sounded nice. After a good amount of search I could not find a tool that does the same with this name (or in general tools with this name). But I found this:
+
+> Litr (also Lit; Old Norse: 'colour, appearance') is the name borne by a dwarf and a jötunn in Norse mythology.
+>
+> -- <cite>[Wikipedia](https://en.wikipedia.org/wiki/Litr)</cite>
+
+Associating color with this, as this can be used with many languages, therefore having a "colourful usage" did just fit quite right. This can also make it easier to find a logo.
+
+### How to use the name
+
+In text, no matter if the beginning of a sentence or not, it should always be written with a capital "L": Litr.
