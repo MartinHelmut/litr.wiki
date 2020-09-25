@@ -17,6 +17,10 @@ A description is used on calling `litr --help`.
 [commands.install]
 script = "some install script"
 description = "A nice description here"
+# Multiline example that will shop up running `litr install --help`
+example = """
+...
+"""
 ```
 
 ### Sub-commands
