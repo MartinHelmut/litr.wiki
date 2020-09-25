@@ -34,7 +34,7 @@ cd Projects/example
 litr install, build --target Release, run
 ```
 
-The command does not need to be executed in the same folder as the `litr.toml`. Litr will look for the closed `litr.toml` file, in this order:
+The command does not need to be executed in the same folder as the `litr.toml`. Litr will look for the closest `litr.toml` file, in this order:
 
 * Same folder
 * Parent folder up until root
