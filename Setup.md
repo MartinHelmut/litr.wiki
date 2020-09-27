@@ -97,6 +97,12 @@ There are a couple of functions that can be used to edit parameter values before
 * `snake_case` - Transform the value to _snake_case_
 * `kebab_case` - Transform the value to _kebab-case_
 
+### Restricted parameters
+
+The following parameter names are restricted and will throw an error message:
+
+* `help, h` - This parameter name is restricted for the built-in help text generation.
+
 ## Example
 
 To drive this by example, this repository itself is taken as one to show how Litr can be utilised.
