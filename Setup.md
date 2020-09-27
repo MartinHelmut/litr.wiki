@@ -101,7 +101,7 @@ There are a couple of functions that can be used to edit parameter values before
 
 The following parameter names are restricted and will throw an error message:
 
-* `help, h` - This parameter name is restricted for the built-in help text generation.
+* `help, h` - This parameter names are restricted for the built-in help text generation.
 
 ## Example
 
