@@ -76,7 +76,6 @@ Sub commands are executed either **one, directly** or **all, in order of definit
 **Definition:**
 
 ```
-[commands.root]
 [commands.root.sub]
 script = "<string>" | [ "<string>", ... ]
 description = "<string>"
