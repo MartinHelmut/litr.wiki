@@ -86,7 +86,7 @@ shortcut = "t"
 type = "string"
 ```
 
-**Note:** The option `type` is not finalised #8.
+**Note:** The option `type` is not finalised ([#8](https://github.com/krieselreihe/litr/issues/8)).
 
 ### Parameter functions
 
