@@ -1,4 +1,4 @@
-This section is a hypothetical description of setting up commands and parameters for Litr. For now the example configuration format is [TOML](https://github.com/toml-lang/toml), this may change in the future. The file name is either `litr.toml` or `.litr.toml`.
+This section is a short description of setting up commands and parameters for Litr. The configuration format is [TOML](https://github.com/toml-lang/toml). The file name is either `litr.toml` or `.litr.toml`.
 
 ## Commands
 
@@ -63,9 +63,9 @@ litr install java,cpp
 
 Parameters are for passing values to a command. Here are some rules for parameters:
 
-* A defined parameter can be used in any command, there is no restriction (therefore avoiding overloading parameters).
-* If a parameter is used inside a command it will appear inside the help description for that command.
-* A parameter without a default will always be required for commands where its is used.
+* A defined parameter can be used in any command, there is no restriction.
+* If a parameter is used inside a command, it will appear inside the help description for that command.
+* A parameter without a default will always be required for commands where its is used in.
 
 ### Short form
 
@@ -90,7 +90,7 @@ type = "string"
 
 ### Parameter functions
 
-**Note:** Not sure yet if this is a good idea.
+**Note:** Parameter functions are a work in progress and may change in the future.
 
 There are a couple of functions that can be used to edit parameter values before executing a command. The following functions are defined:
 
@@ -101,13 +101,13 @@ There are a couple of functions that can be used to edit parameter values before
 
 ### Restricted parameters
 
-The following parameter names are restricted and will throw an error message:
+The following parameter names and shortcuts are restricted and will throw an error message:
 
-* `help, h` - This parameter names are restricted for the built-in help text generation.
+* `help, h` - This parameter and the shortcut is restricted for the built-in help text generation.
 
 ## Example
 
-To drive this by example, this repository itself is taken as one to show how Litr can be utilised.
+To drive this by example, this repository itself is taken to show how Litr can be utilised.
 
 ```toml
 # litr.toml
