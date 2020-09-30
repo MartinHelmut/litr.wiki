@@ -12,11 +12,11 @@ Sections are defined as [tables](https://toml.io/en/v1.0.0-rc.2#table).
 
 Define commands for execution. Table keyword used is `commands`. There are two ways to define a command, a short and a detailed form.
 
-Valid command names are defined by `[A-Za-z_][A-Za-z0-9_-]*`, meaning they start with at least one letter or underscore (`A-Za-z_`) and can contain zero or more letters, underscore and/or hyphen (`A-Za-z0-9_-`).
+Valid command names are defined by `[A-Za-z_][A-Za-z0-9_-]*`, meaning they start with at least one letter or underscore (`A-Za-z_`) and can contain zero or more letters, underscore and/or hyphen (`A-Za-z0-9_-`) characters.
 
 #### Short command form
 
-Every valid short command is a key/value combination under the commands section, where **key** is the command name and **value** the command description as [string](https://toml.io/en/v1.0.0-rc.2#string). Multiple commands can be defined and mixed with [detailed commands](#detailed-command-form).
+Every valid short command is a key/value combination under the commands section, where **key** is the command name and **value** the command to execute as [string](https://toml.io/en/v1.0.0-rc.2#string) or [array](https://toml.io/en/v1.0.0-rc.2#array) of strings for multiple scripts. Multiple commands can be defined and mixed with [detailed commands](#detailed-command-form).
 
 **Definition:**
 
@@ -43,7 +43,7 @@ Detailed commands are defined as sub-table name with a specific set of options p
 * `dir ` - A [string](https://toml.io/en/v1.0.0-rc.2#string) or [array](https://toml.io/en/v1.0.0-rc.2#array) of strings for multiple folders to run commands in. If defined the command will executed in all defined folders relative to the [configuration file](#file).
 * `output` - **Not final.** For now only `"unchanged"` and `"silent"` are supported. Needs to be defined via [#6](https://github.com/krieselreihe/litr/issues/6)
 
-The minimum requirement for a valid, long command is the `script` option.
+The minimum requirement for a valid, long command form, is the `script` option.
 
 **Definition:**
 
@@ -121,4 +121,67 @@ script = "Run second"
 
 ### Parameters
 
-Define names to pass values to commands. Table keyword used is `params`.
+Define names to pass values to commands. Table keyword used is `params`. Here are some rules for parameters:
+
+* A parameter can be used in any command.
+* If a parameter is used inside a command, it will appear inside the help description for that command.
+* A parameter without a default will always be required for commands where its is used.
+
+There are two ways to define a parameters, a short and a detailed form.
+
+Valid parameter names are defined by `[A-Za-z][A-Za-z0-9_-]*`, meaning they start with a letter (`A-Za-z`) and can after that contain zero or more letters, underscore and/or hyphen characters (`A-Za-z0-9_-`).
+
+#### Short parameter form
+
+Every valid short parameter is a key/value combination under the commands section, where **key** is the parameter name and **value** the parameter description as [string](https://toml.io/en/v1.0.0-rc.2#string).
+
+**Definition:**
+
+```
+[params]
+<key> = "<string>"
+```
+
+**Example:**
+
+```toml
+[params]
+target = "Define a build target"
+```
+
+#### Detailed parameter form
+
+Detailed parameters are defined as sub-table name with a specific set of options per parameter. The following options are defined:
+
+* `description` - A description that will appear when calling the help via `litr --help` as [string](https://toml.io/en/v1.0.0-rc.2#string).
+* `shortcut` - A shortcut that can be used alternatively and is a single character `A-Za-z` as [string](https://toml.io/en/v1.0.0-rc.2#string).
+* `type` - The default type is `"string"`. This can be an [array](https://toml.io/en/v1.0.0-rc.2#array) of strings to define possible options. Needs to be further defined in [#8](https://github.com/krieselreihe/litr/issues/8)
+* `default` - Define a default value for the parameter as [string](https://toml.io/en/v1.0.0-rc.2#string). This will also make the parameter **not required**.
+
+The minimum requirement for a valid, long parameter form, is the `description` option.
+
+**Restricted parameters:**
+
+The following parameter names and shortcuts are restricted and will throw an error message:
+
+* `help, h` - This parameter and it's shortcut is restricted for the built-in help text generation.
+
+**Definition:**
+
+```
+[params.name]
+description = "<string>"
+shortcut = "<string>"
+type = "string" | [ "<string>", ... ]
+default = "<string>"
+```
+
+**Example:**
+
+```toml
+[params.target]
+description = "Define the build target"
+shortcut = "t"
+type = ["debug", "release"]
+default = "debug"
+```
