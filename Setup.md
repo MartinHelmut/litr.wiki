@@ -72,14 +72,14 @@ Parameters are for passing values to a command. Here are some rules for paramete
 The short form defines a name and a description for the help text.
 
 ```toml
-[param]
+[params]
 target = "Define a build target, nice description"
 ```
 
 ### Long form
 
 ```toml
-[param.target]
+[params.target]
 default = "debug"
 description = "Define a build target, nice description"
 shortcut = "t"
@@ -121,7 +121,7 @@ build = [
 ]
 run = "./build/${target}/litr/client/Client"
 
-[param.target]
+[params.target]
 shortcut = "t"
 description = "Define the build target"
 type = ["debug", "release"]
