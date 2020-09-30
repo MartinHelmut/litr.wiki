@@ -41,7 +41,9 @@ Detailed commands are defined as sub-table name with a specific set of options p
 * `description` - A description that will appear when calling the help via `litr --help` as [string](https://toml.io/en/v1.0.0-rc.2#string).
 * `example` - An example that will appear when calling the help via `litr --help` as [string](https://toml.io/en/v1.0.0-rc.2#string).
 * `dir ` - A [string](https://toml.io/en/v1.0.0-rc.2#string) or [array](https://toml.io/en/v1.0.0-rc.2#array) of strings for multiple folders to run commands in. If defined the command will executed in all defined folders relative to the [configuration file](#file).
-* `output` - Option as string, for now only `"silent"`. Needs to be defined via [#6](https://github.com/krieselreihe/litr/issues/6)
+* `output` - **Not final.** For now only `"unchanged"` and `"silent"` are supported. Needs to be defined via [#6](https://github.com/krieselreihe/litr/issues/6)
+
+The minimum requirement for a valid, long command is the `script` option.
 
 **Definition:**
 
@@ -65,6 +67,57 @@ multi line string
 for a usage example"""
 dir = [ "src/java", "src/cpp" ]
 output = "silent"
+```
+
+#### Sub commands
+
+Sub commands are executed either **one, directly** or **all, in order of definition**, where the first command is the "root" command. Sub commands are defined as sub-tables of a command with all options as regular commands. If a sub command is defined, the root command does not need a script to execute, but the sub command does.
+
+**Definition:**
+
+```
+[commands.root]
+[commands.root.sub]
+script = "<string>" | [ "<string>", ... ]
+description = "<string>"
+example = "<string>"
+dir = "<string>" | [ "<string>", ... ]
+output = "default" | "silent"
+```
+
+**Example 1:**
+
+```toml
+[commands.build]
+script = "Run first"
+
+[commands.build.cpp]
+script = "Run second"
+
+[commands.build.java]
+script = "Run third"
+```
+
+**Example 2:**
+
+```toml
+[commands.build]
+
+[commands.build.cpp]
+script = "Run first"
+
+[commands.build.java]
+script = "Run second"
+```
+
+**Example 3:**
+
+```toml
+[commands.build.cpp]
+script = "Run first"
+
+[commands.build.java]
+script = "Run second"
 ```
 
 ### Parameters
