@@ -86,7 +86,7 @@ shortcut = "t"
 type = "string"
 ```
 
-**Note:** The option `type` is not finalised (see #8).
+**Note:** The option `type` is not finalised #8.
 
 ### Parameter functions
 
