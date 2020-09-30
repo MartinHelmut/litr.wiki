@@ -20,9 +20,9 @@ Every valid short command is a key/value combination under the commands section,
 
 **Definition:**
 
-```toml
+```
 [commands]
-<script-name> = "<description>"
+<key> = "<string>"
 ```
 
 **Example:**
@@ -42,6 +42,30 @@ Detailed commands are defined as sub-table name with a specific set of options p
 * `example` - An example that will appear when calling the help via `litr --help` as [string](https://toml.io/en/v1.0.0-rc.2#string).
 * `dir ` - A [string](https://toml.io/en/v1.0.0-rc.2#string) or [array](https://toml.io/en/v1.0.0-rc.2#array) of strings for multiple folders to run commands in. If defined the command will executed in all defined folders relative to the [configuration file](#file).
 * `output` - Option as string, for now only `"silent"`. Needs to be defined via [#6](https://github.com/krieselreihe/litr/issues/6)
+
+**Definition:**
+
+```
+[commands.name]
+script = "<string>" | [ "<string>", ... ]
+description = "<string>"
+example = "<string>"
+dir = "<string>" | [ "<string>", ... ]
+output = "default" | "silent"
+```
+
+**Example:**
+
+```toml
+[commands.build]
+script = "cmake ..."
+description = "Run the build script for a project"
+example = """Possible
+multi line string
+for a usage example"""
+dir = [ "src/java", "src/cpp" ]
+output = "silent"
+```
 
 ### Parameters
 
