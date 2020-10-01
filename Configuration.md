@@ -12,7 +12,7 @@ Sections are defined as [tables](https://toml.io/en/v1.0.0-rc.2#table).
 
 Define commands for execution. Table keyword used is `commands`. There are two ways to define a command, a short and a detailed form.
 
-Valid command names are defined by `[A-Za-z_][A-Za-z0-9_-]*`, meaning they start with at least one letter or underscore (`A-Za-z_`) and can contain zero or more letters, underscore and/or hyphen (`A-Za-z0-9_-`) characters. [Parameters](#parameters) can be referenced within command scripts via the name `${name}` ([#5](https://github.com/krieselreihe/litr/issues/5)).
+Valid command names are defined by `[A-Za-z_][A-Za-z0-9_-]*`, meaning they start with at least one letter or underscore (`A-Za-z_`) and can further contain zero or more letters, underscore and/or hyphen characters (`A-Za-z0-9_-`). [Parameters](#parameters) can be referenced within command scripts via the name `${name}` pattern ([#5](https://github.com/krieselreihe/litr/issues/5)).
 
 #### Short command form
 
@@ -35,7 +35,7 @@ run = "start ./some/script"
 
 #### Detailed command form
 
-Detailed commands are defined as sub-table name with a specific set of options per command. The following options are defined:
+Detailed commands are defined as sub-table names with a specific set of options per command. The following options are defined:
 
 * `script` - The actual script to run as [string](https://toml.io/en/v1.0.0-rc.2#string) or [array](https://toml.io/en/v1.0.0-rc.2#array) of strings for multiple commands
 * `description` - A description that will appear when calling the help via `litr --help` as [string](https://toml.io/en/v1.0.0-rc.2#string).
