@@ -97,6 +97,8 @@ script = "Run second"
 script = "Run third"
 ```
 
+Given the first example, all three commands will run in order when called as `litr build`, meaning `build > .cpp > .java`.
+
 **Example 2:**
 
 ```toml
@@ -109,6 +111,8 @@ script = "Run first"
 script = "Run second"
 ```
 
+In the second example only the two sub-commands are run when calling `litr build` as the root command is empty, meaning `.cpp > .java`.
+
 **Example 3:**
 
 ```toml
@@ -118,6 +122,8 @@ script = "Run first"
 [commands.build.java]
 script = "Run second"
 ```
+
+This is the same as the second example in a shorter form.
 
 ### Parameters
 
