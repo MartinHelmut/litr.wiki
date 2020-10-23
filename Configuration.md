@@ -123,7 +123,7 @@ script = "Run first"
 script = "Run second"
 ```
 
-This is the same as the second example in a shorter form.
+This is the same as the second example in a shorter form. To only run **one** sub-command use `litr build cpp`.
 
 ### Parameters
 
