@@ -8,7 +8,7 @@ litr -t="debug" build cpp -p=1 , java --pog=2
 
 ## Parsing
 
-Simplified Backus–Naur form (**BNF**):
+Simplified Backus–Naur form (**BNF** [[reference](https://en.wikipedia.org/wiki/Backus%E2%80%93Naur_form)]):
 
 ```.properties
 # Entry point:
