@@ -40,7 +40,7 @@ Detailed commands are defined as sub-table names with a specific set of options 
 * `script` - The actual script to run as [string](https://toml.io/en/v1.0.0-rc.2#string) or [array](https://toml.io/en/v1.0.0-rc.2#array) of strings for multiple commands
 * `description` - A description that will appear when calling the help via `litr --help` as [string](https://toml.io/en/v1.0.0-rc.2#string).
 * `example` - An example that will appear when calling the help via `litr --help` as [string](https://toml.io/en/v1.0.0-rc.2#string).
-* `dir ` - A [string](https://toml.io/en/v1.0.0-rc.2#string) or [array](https://toml.io/en/v1.0.0-rc.2#array) of strings for multiple folders to run commands in. If defined the command will executed in all defined folders relative to the [configuration file](#file).
+* `dir ` - A [string](https://toml.io/en/v1.0.0-rc.2#string) or [array](https://toml.io/en/v1.0.0-rc.2#array) of strings for multiple folders to run commands in. If defined the command will executed in all defined folders relative to the [configuration file](#file). This does not apply to sub commands.
 * `output` - **Not final.** For now only `"unchanged"` and `"silent"` are supported. Needs to be defined via [#6](https://github.com/krieselreihe/litr/issues/6)
 
 The minimum requirement for a valid, long command form, is the `script` option.
