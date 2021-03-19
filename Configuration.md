@@ -172,6 +172,7 @@ The minimum requirement for a valid, long parameter form, is the `description` o
 The following parameter names and shortcuts are restricted and will throw an error message:
 
 * `help, h` - This parameter and it's shortcut is restricted for the built-in help text generation.
+* `and, or` - These two parameter names are restricted for command script expressions.
 
 **Definition:**
 
