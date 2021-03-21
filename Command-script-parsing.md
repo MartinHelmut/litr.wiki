@@ -16,27 +16,27 @@ Simplified Backus–Naur form (**BNF** [[reference](https://en.wikipedia.org/wik
 expression = literal
   | or_statement
   | if_statement
-  | function_combinator
+  | and_statement
   | function
   | variable
 
 literal = string;
 string = "'" .* "'";
 
-or_statement = if_statement "or" expression
+or_statement = if_statement "or" expression;
 
-if_statement = functions expression
+if_statement = expression expression;
 
-functions = function ("and" function)*
+and_statement = expression "and" expression;
 
-function = function_name "(" (expression ("," expression)*)? ")"
-function_name = alpha (alpha | digit)*
+function = function_name "(" (expression ("," expression)*)? ")";
+function_name = alpha (alpha | digit)*;
 
-variable = short_variable | long_variable
-short_variable = strict_alpha
-long_variable = strict_alpha (alpha | digit)+
+variable = short_variable | long_variable;
+short_variable = strict_alpha;
+long_variable = strict_alpha (alpha | digit)+;
 
-digit = 0-9
+digit = 0-9;
 alpha = A-Za-z_;
 strict_alpha = A-Za-z;
 ```
@@ -50,4 +50,37 @@ strict_alpha = A-Za-z;
 
 ## Examples
 
-Todo
+```toml
+# String literal
+script = "%{'String'}"
+```
+
+```toml
+# Variable
+script = "%{parameter}"
+```
+
+```toml
+# If-statement
+script = "%{parameter 'String'}"
+```
+
+```toml
+# Or-statement
+script = "%{parameter 'Hello' or 'Bye'}"
+```
+
+```toml
+# And-statement
+script = "%{param1 and param2 'Hello'}"
+```
+
+```toml
+# Function call
+script = "%{fn()}"
+```
+
+```toml
+# Function with parameters and statements
+script = "%{fn1(var1, fn2()) 'First option' or fn3('Second option')}"
+```
