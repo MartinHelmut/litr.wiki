@@ -20,21 +20,21 @@ parameter = parameter_name ( "=" literal )?;
 
 parameter_name = short_parameter | long_parameter;
 
-short_parameter = "-" STRICT_ALPHA;
+short_parameter = "-" strict_alpha;
 
-long_parameter = "--" STRICT_ALPHA;
+long_parameter = "--" strict_alpha;
 
 commands = command ( "," command )?;
 
-command = ALPHA parameters?;
+command = alpha parameters?;
 
 # Numbers are handled as strings as well. This won't make a difference for any shell.
-literal = NUMBER | STRING;
+literal = number | string;
 
-NUMBER = "-"? 0-9+ ("." 0-9+)?
-STRING = '"' .* '"';
-ALPHA = A-Za-z_;
-STRICT_ALPHA = A-Za-z;
+number = "-"? 0-9+ ("." 0-9+)?
+string = '"' .* '"';
+alpha = A-Za-z_;
+strict_alpha = A-Za-z;
 ```
 
 **Legend:**
