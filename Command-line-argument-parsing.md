@@ -22,17 +22,18 @@ parameter_name = short_parameter | long_parameter;
 
 short_parameter = "-" strict_alpha;
 
-long_parameter = "--" strict_alpha;
+long_parameter = "--" strict_alpha (alpha | digit)+;
 
 commands = command ( "," command )?;
 
-command = alpha parameters?;
+command = alpha (alpha | digit)+ parameters?;
 
 # Numbers are handled as strings as well. This won't make a difference for any shell.
 literal = number | string;
 
-number = "-"? 0-9+ ("." 0-9+)?
+number = "-"? digit+ ("." digit+)?
 string = '"' .* '"';
+digit = 0-9;
 alpha = A-Za-z_;
 strict_alpha = A-Za-z;
 ```
