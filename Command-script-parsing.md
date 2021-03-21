@@ -18,7 +18,7 @@ expression = literal
   | if_statement
   | and_statement
   | function
-  | variable
+  | variable;
 
 literal = string;
 string = "'" .* "'";
