@@ -31,7 +31,7 @@ command = alpha (alpha | digit)+ parameters?;
 # Numbers are handled as strings as well. This won't make a difference for any shell.
 literal = number | string;
 
-number = "-"? digit+ ("." digit+)?
+number = "-"? digit+ ("." digit+)?;
 string = '"' .* '"';
 digit = 0-9;
 alpha = A-Za-z_;
