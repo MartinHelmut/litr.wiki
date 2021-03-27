@@ -162,7 +162,7 @@ Detailed parameters are defined as sub-table name with a specific set of options
 
 * `description` - A description that will appear when calling the help via `litr --help` as [string](https://toml.io/en/v1.0.0-rc.2#string).
 * `shortcut` - A shortcut that can be used alternatively and is a single character `A-Za-z` as [string](https://toml.io/en/v1.0.0-rc.2#string).
-* `type` - The default type is `"string"`. This can be an [array](https://toml.io/en/v1.0.0-rc.2#array) of strings to define possible options. Another valid value is "boolean" were the default will always be `false` (therefore no default option needed). Needs to be further defined in [#8](https://github.com/krieselreihe/litr/issues/8)
+* `type` - The default type is `"string"`. This can be an [array](https://toml.io/en/v1.0.0-rc.2#array) of strings to define possible options. Another valid value is `"boolean"`, where the default will always be `false` (therefore no default option needed). Needs to be further defined in [#8](https://github.com/krieselreihe/litr/issues/8)
 * `default` - Define a default value for the parameter as [string](https://toml.io/en/v1.0.0-rc.2#string). This will also make the parameter **not required**.
 
 The minimum requirement for a valid, long parameter form, is the `description` option.
