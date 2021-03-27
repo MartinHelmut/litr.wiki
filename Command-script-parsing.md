@@ -13,12 +13,13 @@ Simplified Backus–Naur form (**BNF** [[reference](https://en.wikipedia.org/wik
 
 ```.properties
 # Entry point:
-expression = literal
-  | or_statement
+script = or_statement
   | if_statement
-  | and_statement
-  | function
-  | variable;
+  | expression
+
+expression = function
+  | variable
+  | literal;
 
 literal = string;
 string = "'" .* "'";
@@ -26,8 +27,6 @@ string = "'" .* "'";
 or_statement = if_statement "or" expression;
 
 if_statement = expression expression;
-
-and_statement = expression "and" expression;
 
 function = function_name "(" (expression ("," expression)*)? ")";
 function_name = alpha (alpha | digit)*;
@@ -68,11 +67,6 @@ script = "%{parameter 'String'}"
 ```toml
 # Or-statement
 script = "%{parameter 'Hello' or 'Bye'}"
-```
-
-```toml
-# And-statement
-script = "%{param1 and param2 'Hello'}"
 ```
 
 ```toml
