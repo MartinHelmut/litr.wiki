@@ -47,7 +47,13 @@ strict_alpha = A-Za-z;
 
 ## Instructions
 
-Parsing the example results in the following set of instructions:
+Parsing the the following command line arguments:
+
+```shell
+litr -t="debug" build cpp -p=1 , java --pog=2
+```
+
+Will result in the following set of instructions:
 
 ```
 === Test instructions ===
