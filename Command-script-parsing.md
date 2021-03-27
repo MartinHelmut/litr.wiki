@@ -13,9 +13,9 @@ Simplified Backus–Naur form (**BNF** [[reference](https://en.wikipedia.org/wik
 
 ```.properties
 # Entry point:
-script = or_statement
-  | if_statement
-  | expression
+script = statement | expression
+
+statement = or_statement | if_statement;
 
 expression = function
   | variable
