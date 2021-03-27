@@ -162,7 +162,7 @@ Detailed parameters are defined as sub-table name with a specific set of options
 
 * `description` - A description that will appear when calling the help via `litr --help` as [string](https://toml.io/en/v1.0.0-rc.2#string).
 * `shortcut` - A shortcut that can be used alternatively and is a single character `A-Za-z` as [string](https://toml.io/en/v1.0.0-rc.2#string).
-* `type` - The default type is `"string"`. This can be an [array](https://toml.io/en/v1.0.0-rc.2#array) of strings to define possible options. Needs to be further defined in [#8](https://github.com/krieselreihe/litr/issues/8)
+* `type` - The default type is `"string"`. This can be an [array](https://toml.io/en/v1.0.0-rc.2#array) of strings to define possible options. Another valid value is "boolean" were the default will always be `false` (therefore no default option needed). Needs to be further defined in [#8](https://github.com/krieselreihe/litr/issues/8)
 * `default` - Define a default value for the parameter as [string](https://toml.io/en/v1.0.0-rc.2#string). This will also make the parameter **not required**.
 
 The minimum requirement for a valid, long parameter form, is the `description` option.
@@ -172,7 +172,8 @@ The minimum requirement for a valid, long parameter form, is the `description` o
 The following parameter names and shortcuts are restricted and will throw an error message:
 
 * `help, h` - This parameter and it's shortcut is restricted for the built-in help text generation.
-* `and, or` - These two parameter names are restricted for command script expressions.
+* `or` - This parameter name is restricted for command script expressions.
+* `and` - This parameter name is reserved, though not used anywhere, yet.
 
 **Definition:**
 
@@ -180,7 +181,7 @@ The following parameter names and shortcuts are restricted and will throw an err
 [params.name]
 description = "<string>"
 shortcut = "<string>"
-type = "string" | [ "<string>", ... ]
+type = "string" | "boolean" | [ "<string>", ... ]
 default = "<string>"
 ```
 
@@ -192,4 +193,8 @@ description = "Define the build target"
 shortcut = "t"
 type = ["debug", "release"]
 default = "debug"
+
+[params.logging]
+description = "Is logging activated?"
+type = "boolean"
 ```
