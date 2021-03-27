@@ -26,7 +26,7 @@ string = "'" .* "'";
 
 or_statement = if_statement "or" expression;
 
-if_statement = expression expression;
+if_statement = (variable | function) expression;
 
 function = function_name "(" (expression ("," expression)*)? ")";
 function_name = alpha (alpha | digit)*;
