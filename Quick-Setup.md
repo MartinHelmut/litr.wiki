@@ -38,7 +38,7 @@ dir = [ "src/cpp1", "src/cpp2" ]
 [commands.install.java]
 script = "some install script"
 dir = "src/java"
-silent = true
+output = "silent"
 ```
 
 Given some example execution, the first will run all three commands in order, meaning `install > cpp > java`, as defined in the configuration file:
