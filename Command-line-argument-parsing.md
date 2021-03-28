@@ -29,10 +29,11 @@ commands = command ( "," command )?;
 command = alpha (alpha | digit)+ parameters?;
 
 # Numbers are handled as strings as well. This won't make a difference for any shell.
-literal = number | string;
+literal = number | string | boolean;
 
 number = "-"? digit+ ("." digit+)?;
 string = '"' .* '"';
+boolean = "true" | "false";
 digit = 0-9;
 alpha = A-Za-z_;
 strict_alpha = A-Za-z;
@@ -102,4 +103,8 @@ litr build -t="release" --debug -p=2 # Exec "build" with 3 different parameters
 
 litr -t="release" build, run -p=1    # Exec "build" and "run" with parameter "t", and "run" extra with "p"
 litr -t="release" build, run -p=1.23 # Exec "build" and "run" with parameter "t", and "run" extra with "p"
+
+litr --logging                       # True parameter "logging"
+litr --logging=true                  # Explicit true parameter "logging"
+litr --logging=false                 # False parameter "logging"
 ```
