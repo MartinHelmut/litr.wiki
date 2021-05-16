@@ -23,9 +23,9 @@ example = """
 """
 ```
 
-### Sub-commands
+### Child commands
 
-Sub commands are executed in **order of definition**. The first command to execute is the root command. To narrow down execution a `dir` property can be specific (string or array of strings) to run commands only on certain directories. Commands are executed for every folder.
+Child commands are executed in **order of definition**. The first command to execute is the parent command. To narrow down execution a `dir` property can be specific (string or array of strings) to run commands only on certain directories. Commands are executed for every folder.
 
 ```toml
 [commands.install]
@@ -47,13 +47,13 @@ Given some example execution, the first will run all three commands in order, me
 litr install
 ```
 
-The command will **only** execute the one sub-command:
+The command will **only** execute the one child command:
 
 ```shell script
 litr install cpp
 ```
 
-And this will execute two sub-commands, order as defined in the command (`java > cpp`), without executing the parent command:
+And this will execute two child commands, order as defined in the command (`java > cpp`), without executing the parent command:
 
 ```shell script
 litr install java,cpp
