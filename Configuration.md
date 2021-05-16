@@ -69,14 +69,14 @@ dir = [ "src/java", "src/cpp" ]
 output = "silent"
 ```
 
-#### Sub commands
+#### Child commands
 
-Sub commands are executed either **one, directly** or **all, in order of definition**, where the first command is the "root" command. Sub commands are defined as sub-tables of a command with all options as regular commands. If a sub command is defined, the root command does not need a script to execute, but the sub command does.
+Child commands are executed either **one, directly** or **all, in order of definition**, where the first command is the "parent" command. Child commands are defined as sub-tables of a command with all options as regular commands. If a child command is defined, the parent command does not need a script to execute, but the child command does.
 
 **Definition:**
 
 ```
-[commands.root.sub]
+[commands.root.child]
 script = "<string>" | [ "<string>", ... ]
 description = "<string>"
 example = "<string>"
@@ -111,7 +111,7 @@ script = "Run first"
 script = "Run second"
 ```
 
-In the second example only the two sub-commands are run when calling `litr build` as the root command is empty, meaning `.cpp > .java`.
+In the second example only the two child commands are run when calling `litr build` as the parent command is empty, meaning `.cpp > .java`.
 
 **Example 3:**
 
@@ -123,7 +123,7 @@ script = "Run first"
 script = "Run second"
 ```
 
-This is the same as the second example in a shorter form. To only run **one** sub-command use `litr build cpp`. To run both you can use `litr build cpp,java` or just `litr build`.
+This is the same as the second example in a shorter form. To only run **one** child command use `litr build cpp`. To run both you can use `litr build cpp,java` or just `litr build`.
 
 ### Parameters
 
