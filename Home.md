@@ -37,7 +37,7 @@ litr install, build --target Release, run
 The command does not need to be executed in the same folder as the `litr.toml`. Litr will look for the closest `litr.toml` file, in this order:
 
 * Same folder
-* Parent folder up until root
+* Parent folder up until root (`/`)
 * User folder `~`
 
 As soon as a Litr file is found the search will stop. If a command is not defined in that file Litr will inform the user. See the [setup section](https://github.com/krieselreihe/litr/wiki/Setup) on details how to define commands.
