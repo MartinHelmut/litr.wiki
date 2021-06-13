@@ -12,13 +12,14 @@ In general the tool needs to be _"as user friendly as possible"_, with pretty er
 
 ## Vision
 
-Here an example for installing the tool on a Mac:
+Here an example for installing the tool on a macOS via Homebrew:
 
 ```shell script
+brew tap krieselreihe/litr
 brew install litr
 ```
 
-Here is a small "vision" of the tool showing the usage. Context is on a Mac, working on a C++ project with CMake.
+Here is a small example of the tool showing the usage. Context is on macOS, working on a C++ project with CMake.
 
 ```shell script
 cd Projects/example
