@@ -45,4 +45,4 @@ Push the new changes to the homebrew-litr repo and create the GitHub release.
 
 ## Other platform
 
-Currently not supported [#37, #38].
+Currently not supported [[#37](https://github.com/krieselreihe/litr/issues/37), [#38](https://github.com/krieselreihe/litr/issues/38)].
