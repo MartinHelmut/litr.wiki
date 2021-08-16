@@ -63,8 +63,8 @@ litr install java,cpp
 
 Parameters are for passing values to a command. Here are some rules for parameters:
 
-* A defined parameter can be used in any command, there is no restriction.
-* Parameters are unique (every name can only appear once) and global (can be used anywhere).
+* Parameters are global, meaning they can be used in any command, there is no restriction.
+* Parameters are unique, so every name can only appear once.
 * If a parameter is used inside a command, it will appear inside the help description for that command.
 * A parameter without a default will always be required for commands where its is used in.
 
