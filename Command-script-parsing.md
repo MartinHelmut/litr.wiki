@@ -69,6 +69,8 @@ script = "%{parameter 'String'}"
 script = "%{parameter 'Hello' or 'Bye'}"
 ```
 
+After #24 is done also available:
+
 ```toml
 # Function call
 script = "%{fn()}"
