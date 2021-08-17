@@ -69,7 +69,7 @@ script = "%{parameter 'String'}"
 script = "%{parameter 'Hello' or 'Bye'}"
 ```
 
-After #24 is done also available:
+After [#24](https://github.com/krieselreihe/litr/issues/24) is done also available:
 
 ```toml
 # Function call
