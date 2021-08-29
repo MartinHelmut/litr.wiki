@@ -12,7 +12,7 @@ Sections are defined as [tables](https://toml.io/en/v1.0.0-rc.2#table).
 
 Define commands for execution. Table keyword used is `commands`. There are two ways to define a command, a short and a detailed form.
 
-Valid command names are defined by `[A-Za-z_][A-Za-z0-9_-]*`, meaning they start with at least one letter or underscore (`A-Za-z_`) and can further contain zero or more letters, underscore and/or hyphen characters (`A-Za-z0-9_-`). [Parameters](#parameters) can be referenced within command scripts via the name `${name}` pattern ([#5](https://github.com/krieselreihe/litr/issues/5)).
+Valid command names are defined by `[A-Za-z_][A-Za-z0-9_-]*`, meaning they start with at least one letter or underscore (`A-Za-z_`) and can further contain zero or more letters, underscore and/or hyphen characters (`A-Za-z0-9_-`). [Parameters](#parameters) can be referenced within command scripts via the name `%{name}` pattern ([#5](https://github.com/krieselreihe/litr/issues/5)).
 
 #### Short command form
 
