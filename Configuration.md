@@ -53,7 +53,7 @@ script = "<string>" | [ "<string>", ... ]
 description = "<string>"
 example = "<string>"
 dir = "<string>" | [ "<string>", ... ]
-output = "default" | "silent"
+output = "unchanged" | "silent"
 ```
 
 **Example:**
