@@ -16,7 +16,7 @@ Valid command names are defined by `[A-Za-z_][A-Za-z0-9_-]*`, meaning they start
 
 #### Short command form
 
-Every valid short command is a key/value combination under the commands section, where **key** is the command name and **value** the command to execute as [string](https://toml.io/en/v1.0.0-rc.2#string) or [array](https://toml.io/en/v1.0.0-rc.2#array) of strings for multiple scripts. Multiple commands can be defined and mixed with [detailed commands](#detailed-command-form).
+Every valid short command is a key/value combination under the `commands` section, where **key** is the command name and **value** the command to execute as [string](https://toml.io/en/v1.0.0-rc.2#string) or [array](https://toml.io/en/v1.0.0-rc.2#array) of strings for multiple scripts. Multiple commands can be defined and mixed with [detailed commands](#detailed-command-form).
 
 **Definition:**
 
@@ -140,7 +140,7 @@ Valid parameter names are defined by `[A-Za-z][A-Za-z0-9_-]*`, meaning they star
 
 #### Short parameter form
 
-Every valid short parameter is a key/value combination under the commands section, where **key** is the parameter name and **value** the parameter description as [string](https://toml.io/en/v1.0.0-rc.2#string).
+Every valid short parameter is a key/value combination under the `params` section, where **key** is the parameter name and **value** the parameter description as [string](https://toml.io/en/v1.0.0-rc.2#string).
 
 **Definition:**
 
