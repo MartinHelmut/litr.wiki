@@ -132,7 +132,7 @@ Define names to pass values to commands. Table keyword used is `params`. Here ar
 * A parameter can be used in any command.
 * If a parameter is used inside a command, it will appear inside the help description for that command.
 * A parameter without a default will always be required for commands where its is used.
-* Parameter values can be used inside command scripts by referencing the name via `${name}`
+* Parameter values can be used inside command scripts by referencing the name via `%{name}`
 
 There are two ways to define a parameters, a short and a detailed form.
 
