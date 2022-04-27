@@ -41,6 +41,31 @@ end
 
 Push the new changes to the homebrew-litr repo and create the GitHub release.
 
+## GitHub Release
+
+The GitHub release should contain the following information:
+
+**Release Title:** e.g. `v1.0.0-alpha.x`, this is the tag name for the release
+
+**Content:**
+
+```markdown
+This is a **non production**, release of Litr (_Language Independent Task Runner_) [[Milestone](https://github.com/krieselreihe/litr/milestone/1)].
+
+## Platform support
+
+This release is only build and tested on {{PLATFORM}} and can be installed via {{PACKAGE_MANAGER}}. If you want to run Litr in another environment you need to build it from source. You can find out how inside the [CONTRIBUTING.md](https://github.com/krieselreihe/litr/blob/main/CONTRIBUTING.md) provided in the repo root.
+
+## Changes since last release
+
+* Some change that was made [{{COMMIT_HASH}}]
+* ...
+
+* * *
+
+**Remember**, this is still an alpha. [Report any bugs](https://github.com/krieselreihe/litr/issues). Feedback welcome: info@krieselreihe.com 
+```
+
 **Done.**
 
 ## Other platform
