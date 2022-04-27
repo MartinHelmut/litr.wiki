@@ -4,6 +4,19 @@ This page will describe how to create and publish a new Litr release. The curren
 
 ## Create a release
 
+### Update version
+
+Update your new version inside `src/core/Version.hpp`, commit and create a tag as well. This can be done as follows (example version):
+
+```shell
+git add src/core/Version.hpp. # Add changed version
+git commit -m "Release version 1.0.0-alpha.X"
+git tag -a "v1.0.0-alpha.X" -m "Release version 1.0.0-alpha.X"
+git push && git push origin --tags
+```
+
+### Build release
+
 Inside the repository run the following command (you already need Litr installed) and follow the instructions:
 
 ```shell
