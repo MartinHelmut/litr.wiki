@@ -6,7 +6,7 @@ This page will describe how to create and publish a new Litr release. The curren
 
 ### Update version
 
-Update your new version inside `src/core/Version.hpp`, commit and create a tag as well. This can be done as follows (example version):
+Update the new version inside `src/core/Version.hpp`, commit and create a tag as well. This can be done as follows (example version):
 
 ```shell
 git add src/core/Version.hpp. # Add changed version
