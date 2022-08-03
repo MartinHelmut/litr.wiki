@@ -67,7 +67,7 @@ This is a **non production**, release of Litr (_Language Independent Task Runner
 
 ## Platform support
 
-This release is only build and tested on {{PLATFORM}} and can be installed via {{PACKAGE_MANAGER}}. If you want to run Litr in another environment you need to build it from source. You can find out how inside the [CONTRIBUTING.md](https://github.com/krieselreihe/litr/blob/main/CONTRIBUTING.md) provided in the repo root.
+This release was built and tested on {{PLATFORM}} and can be installed via {{PACKAGE_MANAGER}}. If you want to run Litr in another environment you need to build it from source. You can find out how inside the [CONTRIBUTING.md](https://github.com/krieselreihe/litr/blob/main/CONTRIBUTING.md) provided in the repo root.
 
 ## Changes since last release
 
